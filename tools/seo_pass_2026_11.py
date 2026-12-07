@@ -238,7 +238,7 @@ if '<h1' not in s:
 
 # produits-digitaux : la page ne chargeait pas les polices de la charte (affichage en police système)
 s = read('produits-digitaux.html')
-if 'fonts.googleapis.com' not in s:
+if 'fonts.googleapis.com' not in s and 'id="adtl-fonts"' not in s:  # polices auto-hébergées depuis tools/perf_pass_2026_12.py
     fonts = ('<link href="https://fonts.googleapis.com" rel="preconnect"/>\n'
              '<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>\n'
              '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>\n')

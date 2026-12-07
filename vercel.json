@@ -63,7 +63,7 @@
       ]
     },
     {
-      "source": "/(referentiel_douane|argus_4616_reference|vehicles_db|config|cookie-consent|achat-vehicules)\\.(js|css)",
+      "source": "/(referentiel_douane|argus_4616_reference|vehicles_db|config|cookie-consent|achat-vehicules|adtl-cards|adtl-elegant|adtl-polish|adtl-quick-paths|argus-catalogue|paid-declarations)\\.(js|css)",
       "headers": [
         {
           "key": "Cache-Control",
