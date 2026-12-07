@@ -134,3 +134,12 @@
   .adtl-elegant *, .adtl-elegant *::before, .adtl-elegant *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .adtl-elegant :is(.card, .card-gray, .quick-path-card, .btn, .btn-brand-dark):hover { transform: none !important; }
 }
+
+/* Contrastes AA (déc. 2026) : textes atténués sur fond sombre, gris sur fond clair, pastilles rouges. */
+.text-white\/30 { color: hsla(0, 0%, 100%, .6); }
+.text-white\/40 { color: hsla(0, 0%, 100%, .62); }
+.text-white\/50 { color: hsla(0, 0%, 100%, .66); }
+.text-g400 { color: #6b6b6b; }
+body.adtl-elegant { --gray400: #6b6b6b; }
+.bg-red-500 { background-color: #dc2626; }
+.sp-doc div small { color: #636363 !important; }
