@@ -49,26 +49,22 @@ EXTRA_CSS = '''
 DEP_JS = r'''
 <script>
 (function(){
-  // Grille ADTL (août 2026) — montants indicatifs hors droits et taxes de douane, hors frais compagnie/port.
-  const G = { depotage: 650000, transport_scanner: 102000, declaration: 25000, positionnement: 15000, im8: 2500 };
+  // Tarif sur demande : la page ne calcule aucun montant, elle prépare la demande de devis.
   const el = id => document.getElementById(id);
-  const F = n => new Intl.NumberFormat('fr-FR').format(Math.round(n)) + ' F';
   function calc(){
     const n = Math.max(0, Math.min(60, parseInt(el('d-vehicules').value||'0',10)));
     const cont = parseInt(el('d-conteneurs').value||'1',10) || 1;
     const type = el('d-type').value;
     const lines = [
-      ['Dépotage du conteneur', G.depotage*cont],
-      ['Transport + scanner du conteneur', G.transport_scanner*cont],
-      ['Déclaration + transmission (par dossier)', G.declaration],
-      ['Positionnement', G.positionnement*cont],
+      'Dépotage du conteneur',
+      'Transport + scanner du conteneur',
+      'Déclaration + transmission (par dossier)',
+      'Positionnement',
     ];
-    if (n>0) lines.push(['Déclarations IM8 (' + n + ' véhicule' + (n>1?'s':'') + ' × 2 500 F)', G.im8*n]);
-    const total = lines.reduce((s,l)=>s+l[1],0);
-    el('d-total').innerHTML = F(total) + '<small id="d-sub"></small>';
-    el('d-lines').innerHTML = lines.map(l=>'<li><span>'+l[0]+'</span><span>'+F(l[1])+'</span></li>').join('') + '<li class="tot"><span>Total prestation dépotage</span><span>'+F(total)+'</span></li>';
+    if (n>0) lines.push('Déclarations IM8 (' + n + ' véhicule' + (n>1?'s':'') + ')');
+    el('d-lines').innerHTML = lines.map(l=>'<li><span>'+l+'</span><span>sur devis</span></li>').join('');
     el('d-sub').textContent = cont + ' conteneur' + (cont>1?'s':'') + ' ' + type + (n ? ' · ' + n + ' véhicule' + (n>1?'s':'') : ' · marchandises');
-    const msg = 'Bonjour AD TRANS LOGISTICS, je souhaite confirmer un devis de dépotage : ' + cont + ' conteneur(s) ' + type + (n ? ', ' + n + ' véhicule(s)' : ', marchandises') + '. Estimation site : ' + F(total) + '.';
+    const msg = 'Bonjour AD TRANS LOGISTICS, je souhaite un devis de dépotage : ' + cont + ' conteneur(s) ' + type + (n ? ', ' + n + ' véhicule(s)' : ', marchandises') + '.';
     el('d-wa').href = 'https://wa.me/2290197500555?text=' + encodeURIComponent(msg);
   }
   ['d-vehicules','d-conteneurs','d-type'].forEach(id => el(id).addEventListener('input', calc));
@@ -79,9 +75,9 @@ DEP_CONTENT = bp.CSS + EXTRA_CSS + '''
 <section class="sp-hero bg-white">
 <div class="container mx-auto px-6 max-w-[1440px]">
 <div class="max-w-3xl">
-<div class="tag mb-6 w-fit"><div class="w-1.5 h-1.5 rounded-full bg-brand"></div>Simulateur · Dépotage de conteneur à Cotonou</div>
-<h1 class="font-heading text-4xl lg:text-[56px] font-bold leading-[1.08] tracking-tight text-brand mb-5">Combien coûte le dépotage<br/><span class="text-g400 font-medium italic">de votre conteneur ?</span></h1>
-<p class="text-lg text-g500 leading-relaxed max-w-[640px]">Estimation immédiate de la prestation AD TRANS LOGISTICS au port de Cotonou, poste par poste. Les droits et taxes de douane des véhicules se simulent séparément.</p>
+<div class="tag mb-6 w-fit"><div class="w-1.5 h-1.5 rounded-full bg-brand"></div>Devis sur demande · Dépotage de conteneur à Cotonou</div>
+<h1 class="font-heading text-4xl lg:text-[56px] font-bold leading-[1.08] tracking-tight text-brand mb-5">Dépotage de votre conteneur<br/><span class="text-g400 font-medium italic">devis sur demande</span></h1>
+<p class="text-lg text-g500 leading-relaxed max-w-[640px]">Le tarif de la prestation AD TRANS LOGISTICS au port de Cotonou est établi sur demande, selon votre dossier. Décrivez votre conteneur : vous recevez un devis détaillé poste par poste. Les droits et taxes de douane des véhicules se simulent séparément.</p>
 </div>
 </div>
 </section>
@@ -98,17 +94,17 @@ DEP_CONTENT = bp.CSS + EXTRA_CSS + '''
 </div>
 <div class="sp-doc" style="margin-top:18px">
 <div>Documents à envoyer<small>BL, facture, liste de colisage, BESC, IFU, titres des véhicules</small></div>
-<div>Délai de réponse<small>Devis confirmé sous 24 h ouvrées sur WhatsApp</small></div>
+<div>Délai de réponse<small>Devis envoyé sous 24 h ouvrées sur WhatsApp</small></div>
 </div>
 </div>
 <aside class="sm-res">
-<span class="sm-badge sm-badge-est">Estimation indicative</span>
+<span class="sm-badge sm-badge-devis">Tarif sur demande</span>
 <h2 style="margin-top:12px">Prestation dépotage ADTL</h2>
-<div class="sm-total" id="d-total">—<small id="d-sub"></small></div>
+<div class="sm-total" id="d-total">Sur devis<small id="d-sub"></small></div>
 <ul class="sm-lines" id="d-lines"></ul>
-<p class="sm-note">Montants hors droits et taxes de douane, hors frais de la compagnie maritime (échange documentaire, BAD) et hors frais portuaires et de terminal (THC, magasinage, surestaries), qui sont refacturés sur justificatifs. Grille tarifaire ADTL en vigueur — confirmation écrite sur devis.</p>
+<p class="sm-note">Le tarif est établi sur demande, selon le dossier, et détaillé poste par poste dans le devis. Il ne comprend ni les droits et taxes de douane, ni les frais de la compagnie maritime (échange documentaire, BAD), ni les frais portuaires et de terminal (THC, magasinage, surestaries), refacturés sur justificatifs.</p>
 <div class="sm-actions">
-<a id="d-wa" class="sp-btn sp-btn-wa" href="#" target="_blank" rel="noopener">Confirmer ce devis sur WhatsApp</a>
+<a id="d-wa" class="sp-btn sp-btn-wa" href="#" target="_blank" rel="noopener">Demander mon devis sur WhatsApp</a>
 <a class="sp-btn sp-btn-ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)" href="/simulateur">Droits de douane d’un véhicule</a>
 </div>
 </aside>
@@ -226,7 +222,7 @@ HUB_CONTENT = bp.CSS + EXTRA_CSS + '''
 <div class="max-w-3xl">
 <div class="tag mb-6 w-fit"><div class="w-1.5 h-1.5 rounded-full bg-brand"></div>Tous les simulateurs AD TRANS LOGISTICS</div>
 <h1 class="font-heading text-4xl lg:text-[56px] font-bold leading-[1.08] tracking-tight text-brand mb-5">Simulez avant d’importer</h1>
-<p class="text-lg text-g500 leading-relaxed max-w-[640px]">Droits de douane, dépotage, transit, transport : chaque simulateur vous donne un ordre de grandeur immédiat, et notre équipe confirme le montant exact sous 24 h sur WhatsApp.</p>
+<p class="text-lg text-g500 leading-relaxed max-w-[640px]">Droits de douane : un ordre de grandeur immédiat, confirmé par notre équipe sous 24 h sur WhatsApp. Dépotage, transit et transport : tarif sur demande, devis sous 24 h.</p>
 </div>
 </div>
 </section>
@@ -235,7 +231,7 @@ HUB_CONTENT = bp.CSS + EXTRA_CSS + '''
 <div class="hub">
 <a href="/simulateur"><span class="sm-badge sm-badge-ok">Rapport détaillé · 500 F</span><h3>Véhicule d’occasion</h3><p>Droits, TVA, IMF/SESUR et frais annexes à partir de la valeur de référence douanière (1970–2021) ou de votre facture / AVD (2022 et plus). Rapport PDF.</p><span class="go">Simuler →</span></a>
 <a href="/estimation-marchandises"><span class="sm-badge sm-badge-est">Estimation immédiate</span><h3>Marchandises à l’import</h3><p>Droits et taxes selon la catégorie tarifaire UEMOA, TVA, prélèvements communautaires et AIB. Vérification du code SH par notre équipe.</p><span class="go">Estimer →</span></a>
-<a href="/simulateur-depotage"><span class="sm-badge sm-badge-est">Estimation immédiate</span><h3>Dépotage de conteneur</h3><p>Prestation complète au port de Cotonou : dépotage, transport et scanner, déclaration, positionnement, IM8 par véhicule.</p><span class="go">Estimer →</span></a>
+<a href="/simulateur-depotage"><span class="sm-badge sm-badge-devis">Sur demande</span><h3>Dépotage de conteneur</h3><p>Prestation complète au port de Cotonou : dépotage, transport et scanner, déclaration, positionnement, IM8 par véhicule. Devis sous 24 h.</p><span class="go">Demander un devis →</span></a>
 <a href="/calculateur"><span class="sm-badge sm-badge-ok">Simulation GUCE</span><h3>Marchandises par code SH</h3><p>Calcul sur la base du Guichet Unique (GUCE) avec le code SH exact, l’origine et le taux de change officiel. Rapport détaillé payant.</p><span class="go">Ouvrir →</span></a>
 <a href="/demande?service=vehicule-neuf"><span class="sm-badge sm-badge-devis">Étude sous 24 h</span><h3>Véhicule neuf ou électrique</h3><p>Régimes 2026 (véhicules neufs, électriques et hybrides) : étude personnalisée sur facture, réponse chiffrée par WhatsApp.</p><span class="go">Demander →</span></a>
 <a href="''' + WA + 'Bonjour%20AD%20TRANS%20LOGISTICS%2C%20je%20souhaite%20un%20devis%20de%20transit%20depuis%20Cotonou%20vers%20%3A%20(Niger%20%2F%20Burkina%20%2F%20Mali%20%2F%20Nigeria).%20Marchandise%20%3A%20...%20Conteneur%20ou%20camion%20%3A%20...' + '''" target="_blank" rel="noopener"><span class="sm-badge sm-badge-devis">Devis sous 24 h</span><h3>Transit Niger · Burkina · Mali · Nigeria</h3><p>T1, garantie, escorte et transport par camion selon le corridor. Devis WhatsApp avec délai estimé.</p><span class="go">Demander →</span></a>
@@ -247,13 +243,13 @@ HUB_CONTENT = bp.CSS + EXTRA_CSS + '''
 </section>
 '''
 
-ld_dep = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur de dépotage de conteneur à Cotonou", "url": "https://www.adtranslogistics.com/simulateur-depotage", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "XOF"}, "provider": {"@type": "Organization", "name": "AD TRANS LOGISTICS"}}]
+ld_dep = [{"@context": "https://schema.org", "@type": "Service", "name": "Dépotage de conteneur au port de Cotonou", "serviceType": "Dépotage de conteneur", "url": "https://www.adtranslogistics.com/simulateur-depotage", "areaServed": "Cotonou, Bénin", "provider": {"@type": "Organization", "name": "AD TRANS LOGISTICS"}}]
 ld_goods = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Estimation des droits de douane marchandises au Bénin", "url": "https://www.adtranslogistics.com/estimation-marchandises", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "XOF"}, "provider": {"@type": "Organization", "name": "AD TRANS LOGISTICS"}}]
 ld_hub = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Simulateurs AD TRANS LOGISTICS", "url": "https://www.adtranslogistics.com/simulateurs"}]
 
-bp.build('simulateur-depotage', 'Simulateur de dépotage de conteneur à Cotonou — prix immédiat | AD TRANS LOGISTICS',
-         'Estimez en 30 secondes le coût du dépotage de votre conteneur au port de Cotonou : dépotage, transport et scanner, déclaration, positionnement, IM8 par véhicule. Devis confirmé sous 24 h.',
-         None, DEP_CONTENT, 'Simulateur dépotage', ld_dep)
+bp.build('simulateur-depotage', 'Dépotage de conteneur à Cotonou : devis sur demande | AD TRANS LOGISTICS',
+         'Dépotage de conteneur au port de Cotonou : tarif sur demande. Décrivez votre conteneur et recevez un devis détaillé poste par poste sous 24 h ouvrées.',
+         None, DEP_CONTENT, 'Devis dépotage', ld_dep)
 bp.build('estimation-marchandises', 'Droits de douane marchandises au Bénin : estimation immédiate | AD TRANS LOGISTICS',
          'Estimez les droits et taxes à l’import au Bénin : droit de douane par catégorie UEMOA, TVA 18 %, prélèvements communautaires, AIB. Vérification du code SH par AD TRANS LOGISTICS sous 24 h.',
          None, GOODS_CONTENT, 'Estimation marchandises', ld_goods)

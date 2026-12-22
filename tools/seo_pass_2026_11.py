@@ -97,8 +97,8 @@ META = {
         None,
         'Estimez le dédouanement de votre véhicule d’occasion au Bénin : références Argus et déclarations historiques. Résultat indicatif, à confirmer par l’AVD.'),
     'simulateur-depotage.html': (
-        'Simulateur de dépotage de conteneur à Cotonou : prix immédiat',
-        'Estimez en 30 secondes le coût du dépotage de votre conteneur au port de Cotonou : dépotage, transport, scanner, déclaration. Devis confirmé sous 24 h.'),
+        'Dépotage de conteneur à Cotonou : devis sur demande',
+        'Dépotage de conteneur au port de Cotonou : tarif sur demande. Décrivez votre conteneur et recevez un devis détaillé poste par poste sous 24 h ouvrées.'),
     'simulateurs.html': (
         'Simulateurs douane, dépotage, transit et transport | ADTL',
         'Simulateurs AD TRANS LOGISTICS : droits de douane véhicule et marchandises, dépotage de conteneur, transit Niger, Burkina, Mali, Nigeria, transport de véhicule.'),
@@ -517,7 +517,7 @@ REL = {
     'guide-caf': ('/guides/calcul-valeur-caf-douane', 'Valeur CAF et droits de douane', 'La base de calcul des droits et taxes, avec un exemple chiffré simple.'),
     'sim-vehicule': ('/simulateur', 'Simulateur de droits de douane véhicules', 'Estimez le dédouanement de votre véhicule d’occasion au Bénin.'),
     'sim-marchandises': ('/calculateur', 'Calculateur de droits de douane marchandises', 'Estimez les droits et taxes de vos marchandises à l’import.'),
-    'sim-depotage': ('/simulateur-depotage', 'Simulateur de dépotage de conteneur', 'Estimez le coût du dépotage de votre conteneur au port de Cotonou.'),
+    'sim-depotage': ('/simulateur-depotage', 'Devis de dépotage de conteneur', 'Tarif sur demande : décrivez votre conteneur et recevez un devis sous 24 h ouvrées.'),
     'depotage': ('/depotage-conteneur-cotonou', 'Dépotage de conteneur à Cotonou', '13 étapes tracées et notification WhatsApp à chaque étape.'),
     'niger': ('/transit-niger', 'Transit Cotonou → Niger', 'Déclaration T1, garantie, escorte et livraison à Niamey.'),
     'burkina': ('/transit-burkina', 'Transit Cotonou → Burkina Faso', 'Déclaration T1, escorte et livraison à Ouagadougou et Bobo-Dioulasso.'),
