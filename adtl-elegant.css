@@ -158,3 +158,8 @@ body.adtl-elegant { --gray400: #6b6b6b; }
   .adtl-elegant.adtl-home #formation-grid > * { flex: 0 0 78%; scroll-snap-align: center; opacity: 1 !important; transform: none !important; }
   .adtl-elegant.adtl-home section[id] { scroll-margin-top: 88px; }
 }
+
+/* Champs à 16 px sur téléphone : l'écran ne zoome plus à chaque saisie. */
+@media (max-width: 900px) {
+  .adtl-elegant :is(select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])) { font-size: 16px !important; }
+}
