@@ -15,9 +15,9 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
     <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"/>
     <!-- Fonts: Space Grotesk for Headings, Instrument Sans for Body -->
-    <link href="https://fonts.googleapis.com" rel="preconnect"/>
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin/>
+    <style id="adtl-fonts">@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-sans-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-sans-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/instrument-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/space-grotesk-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/space-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
     <!-- Material Symbols -->
     <!-- Tailwind CSS -->
 <link rel="stylesheet" href="/assets/adtl.css?v=20261015"/>
@@ -83,7 +83,7 @@
 <meta property="og:locale" content="fr_FR"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://www.adtranslogistics.com/icons/og-cover.png"/>
-<link rel="stylesheet" href="/adtl-elegant.css?v=20261015"/>
+<link rel="stylesheet" href="/adtl-elegant.css?v=20261207"/>
 <link rel="stylesheet" href="/adtl-cards.css?v=20260911-3"/>
 <link rel="stylesheet" href="/assets/site-logo-20260919.css">
 </head>
@@ -266,12 +266,24 @@
 .sm-form h2,.sm-res h2{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
 .sm-form .sub{font-size:13.5px;color:#6B6B6B;margin-bottom:18px;line-height:1.55}
 .sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.sm-f{display:flex;flex-direction:column;gap:6px}
+.sm-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sm-wrap>*,.sm-grid>*{min-width:0}
+.sm-f input,.sm-f select{width:100%;min-width:0;max-width:100%}
 .sm-f.full{grid-column:1/-1}
 .sm-f label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6B6B}
 .sm-f input,.sm-f select{height:50px;border:1.5px solid #E5E5E5;border-radius:12px;padding:0 14px;font:600 15px 'Instrument Sans',sans-serif;color:#0A0A0A;background:#fff;outline:none}
 .sm-f input:focus,.sm-f select:focus{border-color:#0A0A0A;box-shadow:0 0 0 4px rgba(10,10,10,.06)}
 .sm-f small{font-size:12px;color:#6B6B6B;font-weight:500;letter-spacing:0;text-transform:none}
+.g-find{display:flex;gap:8px}.g-find input{flex:1;min-width:0}
+.g-find button{height:50px;padding:0 16px;border-radius:12px;border:1.5px solid #0A0A0A;background:#0A0A0A;color:#fff;font:700 14px 'Instrument Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.g-find button:disabled{opacity:.6;cursor:progress}
+.g-found{display:flex;flex-direction:column;gap:6px;margin-top:4px}.g-found[hidden],.g-official[hidden]{display:none}
+.g-msg{font-size:13px;color:#525252;line-height:1.5}
+.g-row{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:10px 12px;border:1.5px solid #E5E5E5;border-radius:12px;background:#fff;font:500 13px/1.4 'Instrument Sans',sans-serif;color:#0A0A0A;cursor:pointer}
+.g-row:hover,.g-row:focus-visible{border-color:#0A0A0A}.g-row b{font-weight:700;margin-right:6px}
+.g-row em{font-style:normal;font-weight:700;white-space:nowrap;background:#F0F0F0;border-radius:999px;padding:3px 9px;font-size:12px}
+.g-official{font-size:13px;line-height:1.5;color:#166534;background:#DCFCE7;border-radius:12px;padding:10px 12px;margin-top:4px}
+@media(max-width:520px){.g-find{flex-direction:column}.g-find input{flex:none}}
 .sm-seg{display:flex;background:#F0F0F0;border-radius:12px;padding:4px;gap:4px}
 .sm-seg button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font:600 14px 'Instrument Sans',sans-serif;color:#6B6B6B;cursor:pointer}
 .sm-seg button.on{background:#fff;color:#0A0A0A;box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -311,10 +323,10 @@
 <div class="sm-wrap">
 <div class="sm-form">
 <h2>Votre marchandise</h2>
-<p class="sub">Choisissez la catégorie tarifaire qui correspond le mieux à vos produits. En cas de doute, prenez la catégorie supérieure : l’estimation sera prudente.</p>
+<p class="sub">Décrivez votre produit puis cliquez sur « Trouver le taux officiel » : le droit de douane et la TVA du tarif douanier sont appliqués à son code SH. Sinon, choisissez la catégorie la plus proche ; en cas de doute, prenez la catégorie supérieure.</p>
 <div class="sm-grid">
-<div class="sm-f full"><label for="g-desc">Désignation</label><input id="g-desc" placeholder="Ex. pneus neufs pour voitures, 400 pièces"/></div>
-<div class="sm-f full"><label for="g-cat">Catégorie tarifaire (TEC UEMOA)</label><select id="g-cat"><option value="0">Produits de première nécessité (médicaments, livres, riz, lait) — cat. 0 · 0 %</option><option value="1">Matières premières, biens d’équipement, machines industrielles — cat. 1 · 5 %</option><option value="2">Intrants et produits intermédiaires (pièces, composants, matériaux) — cat. 2 · 10 %</option><option value="3" selected>Biens de consommation finale (électroménager, textile, meubles, pneus, électronique) — cat. 3 · 20 %</option><option value="4">Biens spécifiques de consommation finale (certains produits alimentaires transformés, boissons) — cat. 4 · 35 %</option></select></div>
+<div class="sm-f full"><label for="g-desc">Désignation ou code SH</label><div class="g-find"><input id="g-desc" placeholder="Ex. pneus voiture, ciment, 4011100000" autocomplete="off"/><button type="button" id="g-find">Trouver le taux officiel</button></div><div class="g-found" id="g-found" hidden aria-live="polite"></div><div class="g-official" id="g-official" hidden aria-live="polite"></div></div>
+<div class="sm-f full"><label for="g-cat">Droit de douane (catégorie du tarif)</label><select id="g-cat"><option value="0">0 % — médicaments, livres</option><option value="1">5 % — machines et engins, ordinateurs, matières premières</option><option value="2">10 % — pièces auto, pneus, téléphones, riz, produits intermédiaires</option><option value="3" selected>20 % — biens de consommation : meubles, textile, friperie, fer à béton</option><option value="4">35 % — produits spécifiquement protégés (5e bande du tarif)</option></select></div>
 <div class="sm-f"><label for="g-origine">Pays d’origine</label><select id="g-origine"><option>Chine</option><option>Turquie</option><option>Émirats arabes unis</option><option>Inde</option><option>France</option><option>Allemagne</option><option>Belgique</option><option>Italie</option><option>Espagne</option><option>États-Unis</option><option>Nigeria</option><option>Ghana</option><option>Togo</option><option>Autre</option></select></div>
 <div class="sm-f"><label for="g-devise">Devise de la facture</label><select id="g-devise"><option>XOF</option><option>EUR</option><option>USD</option><option>CNY</option><option>GBP</option></select></div>
 <div class="sm-f full" id="g-taux-wrap" hidden><label for="g-taux">Taux de change (1 unité = … F CFA)</label><input id="g-taux" type="number" step="0.0001" placeholder="Ex. 560 pour 1 USD"/><small>Taux de change douanier du mois — nous l’appliquons exactement lors de la vérification.</small></div>
@@ -330,10 +342,10 @@
 <h2 style="margin-top:12px">Droits et taxes au Bénin</h2>
 <div class="sm-total" id="g-total">—</div>
 <ul class="sm-lines" id="g-lines"></ul>
-<p class="sm-note">Taux appliqués selon la structure de liquidation GUCE/SYDONIA : DD par catégorie du TEC, TV 0,85 %, RS 1 %, PCS 0,8 %, PC 0,5 %, PS 0,2 %, RAU 0,5 %, TVA 18 % sur la valeur CAF majorée des droits, AIB 1 % ou 5 %. Hors taxes spécifiques (accises, TSR), hors frais portuaires, transport et honoraires. Le montant définitif dépend du code SH exact et de la valeur retenue par la douane.</p>
+<p class="sm-note">Mise à la consommation au Bénin : droit de douane du tarif (par code SH ou par catégorie), RS 1 %, PCS 0,8 %, PC 0,5 %, PS 0,2 %, RAU 0,5 %, TVA 18 % sur la valeur CAF majorée des droits, AIB 1 % ou 5 %. Hors taxes spécifiques (accises, TSR), hors frais portuaires, transport et honoraires. Le montant définitif dépend du code SH exact et de la valeur retenue par la douane.</p>
 <div class="sm-actions">
 <a id="g-wa" class="sp-btn sp-btn-wa" href="#" target="_blank" rel="noopener">Faire vérifier par ADTL (24 h)</a>
-<a class="sp-btn sp-btn-ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)" href="/calculateur">Simulation GUCE par code SH</a>
+<a class="sp-btn sp-btn-ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)" href="/demande">Demander une cotation complète</a>
 </div>
 </aside>
 </div>
@@ -343,11 +355,14 @@
 <script>
 (function(){
   const DD = [0, .05, .10, .20, .35];
-  // Taxes et redevances liquidées sur la valeur en douane (structure GUCE/SYDONIA Bénin) : taux tels que renvoyés par la simulation GUCE.
-  const R = { TV: .0085, RS: .01, PCS: .008, PC: .005, PS: .002, RAU: .005, TVA: .18 };
+  // Prélèvements liquidés sur la valeur en douane pour une mise à la consommation (IM4) : RS, PCS, PC, PS et RAU, soit 3 %.
+  // La taxe de voirie (0,85 %) n'apparaît pas dans les liquidations IM4 contrôlées (2023-2026) : elle n'est pas comptée ici.
+  const R = { RS: .01, PCS: .008, PC: .005, PS: .002, RAU: .005, TVA: .18 };
   const el = id => document.getElementById(id);
   const F = n => new Intl.NumberFormat('fr-FR').format(Math.round(n)) + ' F';
-  const FX = { XOF: 1, EUR: 655.957, USD: null, CNY: null, GBP: null };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pct = n => String(n).replace('.', ',') + ' %';
+  let official = null; // ligne du tarif douanier choisie : { code, description, dd, tva, excise }
   function rate(){ const c = el('g-devise').value; if (c==='XOF') return 1; if (c==='EUR') return 655.957; const v = parseFloat(el('g-taux').value); return isFinite(v)&&v>0 ? v : null; }
   function calc(){
     const dev = el('g-devise').value; el('g-taux-wrap').hidden = (dev==='XOF'||dev==='EUR');
@@ -356,15 +371,14 @@
     if (!r || val<=0) { el('g-total').innerHTML = '—<small>Renseignez la valeur et le taux de change</small>'; el('g-lines').innerHTML=''; return; }
     const caf = (val + fret + assur) * r;
     const dd = caf * DD[cat];
-    const tv = caf*R.TV, rs = caf*R.RS, pcs = caf*R.PCS, pc = caf*R.PC, ps = caf*R.PS, rau = caf*R.RAU;
-    const baseTva = caf + dd + tv + rs + pcs + pc + ps + rau;
-    const tva = el('g-tva').value==='oui' ? baseTva * R.TVA : 0;
-    const aib = (caf + dd + tv + rs + pcs + pc + ps + rau) * (ifu ? .01 : .05);
-    const total = dd + tv + rs + pcs + pc + ps + rau + tva + aib;
+    const rs = caf*R.RS, pcs = caf*R.PCS, pc = caf*R.PC, ps = caf*R.PS, rau = caf*R.RAU;
+    const base = caf + dd + rs + pcs + pc + ps + rau;
+    const tva = el('g-tva').value==='oui' ? base * R.TVA : 0;
+    const aib = base * (ifu ? .01 : .05);
+    const total = dd + rs + pcs + pc + ps + rau + tva + aib;
     const lines = [
       ['Valeur CAF (valeur + fret + assurance)', caf],
-      ['Droit de douane (DD) · ' + (DD[cat]*100) + ' %', dd],
-      ['Taxe de voirie (TV) · 0,85 %', tv],
+      ['Droit de douane (DD) · ' + (DD[cat]*100) + ' %' + (official ? ' · code SH ' + esc(official.code) : ''), dd],
       ['Redevance statistique (RS) · 1 %', rs],
       ['Prélèvement communautaire de solidarité UEMOA (PCS) · 0,8 %', pcs],
       ['Prélèvement communautaire CEDEAO (PC) · 0,5 %', pc],
@@ -374,9 +388,45 @@
     ];
     el('g-total').innerHTML = F(total) + '<small>Droits et taxes estimés · CAF ' + F(caf) + '</small>';
     el('g-lines').innerHTML = lines.map((l,i)=>'<li'+(i===0?' class="sub"':'')+'><span>'+l[0]+'</span><span>'+F(l[1])+'</span></li>').join('') + '<li class="tot"><span>Total droits et taxes</span><span>'+F(total)+'</span></li><li class="tot" style="border-top:0;padding-top:0"><span>Coût rendu douane (CAF + taxes)</span><span>'+F(caf+total)+'</span></li>';
-    const msg = 'Bonjour AD TRANS LOGISTICS, merci de vérifier cette estimation de dédouanement : ' + (el('g-desc').value||'marchandises') + ', origine ' + el('g-origine').value + ', CAF ' + F(caf) + ', ' + el('g-cat').selectedOptions[0].textContent + '. Estimation site : ' + F(total) + ' de droits et taxes.';
+    const msg = 'Bonjour AD TRANS LOGISTICS, merci de vérifier cette estimation de dédouanement : ' + (el('g-desc').value||'marchandises') + (official ? ' (code SH ' + official.code + ')' : '') + ', origine ' + el('g-origine').value + ', CAF ' + F(caf) + ', droit de douane ' + (DD[cat]*100) + ' %. Estimation site : ' + F(total) + ' de droits et taxes.';
     el('g-wa').href = 'https://wa.me/2290197500555?text=' + encodeURIComponent(msg);
   }
+  // Recherche du taux dans le tarif douanier (référentiel des marchandises du GUCE, via /api/goods).
+  const findBtn = el('g-find'), found = el('g-found'), box = el('g-official');
+  function say(text){ found.hidden = false; found.innerHTML = '<p class="g-msg">' + esc(text) + '</p>'; }
+  function clearOfficial(){ if (official && official.tva === 0) el('g-tva').value = 'oui'; official = null; box.hidden = true; box.innerHTML = ''; }
+  function apply(row){
+    const i = DD.findIndex(x => Math.abs(x*100 - row.dd) < 1e-9);
+    if (i < 0) { say('Ce code porte un droit de douane particulier (' + pct(row.dd) + ') : faites vérifier votre dossier par ADTL.'); return; }
+    el('g-cat').value = String(i);
+    if (typeof row.tva === 'number') el('g-tva').value = row.tva > 0 ? 'oui' : 'non';
+    official = row;
+    box.hidden = false;
+    box.innerHTML = '<strong>Taux du tarif douanier appliqué</strong> · code SH ' + esc(row.code) + ' · droit de douane ' + pct(row.dd) + (typeof row.tva === 'number' ? ' · TVA ' + pct(row.tva) : '') + (row.excise ? '<br>Ce produit supporte aussi un droit d’accise de ' + pct(row.excise) + ', non compris dans cette estimation.' : '');
+    found.hidden = true; found.innerHTML = '';
+    calc();
+  }
+  async function find(){
+    const q = el('g-desc').value.trim();
+    if (q.length < 2) { say('Décrivez la marchandise en quelques mots ou saisissez son code SH.'); return; }
+    findBtn.disabled = true; findBtn.textContent = 'Recherche…';
+    say('Consultation du tarif douanier…');
+    try {
+      const res = await fetch('/api/goods?action=classify&query=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } });
+      const data = await res.json();
+      if (!res.ok) { say((data && data.error && data.error.message) || 'Le tarif douanier ne répond pas pour le moment. Choisissez la catégorie ci-dessous.'); return; }
+      const rows = (data.rows || []).filter(r => typeof r.dd === 'number').slice(0, 8);
+      if (!rows.length) { say('Aucun code trouvé pour cette description. Essayez un autre mot (matière, usage), saisissez le code SH, ou choisissez la catégorie ci-dessous.'); return; }
+      found.hidden = false;
+      found.innerHTML = '<p class="g-msg">Choisissez la ligne qui correspond à votre produit :</p>' + rows.map((r,i)=>'<button type="button" class="g-row" data-i="'+i+'"><span><b>'+esc(r.code)+'</b>'+esc(r.description)+'</span><em>DD '+pct(r.dd)+'</em></button>').join('');
+      found.querySelectorAll('.g-row').forEach(b => b.addEventListener('click', () => apply(rows[Number(b.dataset.i)])));
+    } catch (e) {
+      say('Le tarif douanier ne répond pas pour le moment. Choisissez la catégorie ci-dessous, ou réessayez dans un instant.');
+    } finally { findBtn.disabled = false; findBtn.textContent = 'Trouver le taux officiel'; }
+  }
+  findBtn.addEventListener('click', find);
+  el('g-desc').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); find(); } });
+  el('g-cat').addEventListener('input', clearOfficial); // un choix manuel de catégorie remplace le taux trouvé
   ['g-devise','g-taux','g-valeur','g-fret','g-assurance','g-cat','g-ifu','g-tva','g-desc','g-origine'].forEach(id => el(id).addEventListener('input', calc));
   calc();
 })();
@@ -562,7 +612,7 @@ function showToast(message) {
     <span>Compte</span>
   </a>
 </nav>
-<script src="/cookie-consent.js?v=5"></script>
+<script defer src="/cookie-consent.js?v=5"></script>
 <script defer src="/assets/material-icons-fallback.js?v=3"></script>
 <script src="/assets/lang-suggest.js?v=5" defer></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>

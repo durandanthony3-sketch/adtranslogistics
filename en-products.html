@@ -23,9 +23,9 @@
 <link rel="alternate" hreflang="fr" href="https://www.adtranslogistics.com/produits-digitaux"/>
 <link rel="alternate" hreflang="x-default" href="https://www.adtranslogistics.com/produits-digitaux"/>
 <link rel="icon" href="/icons/favicon-48.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<style id="adtl-fonts">@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-sans-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-sans-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/instrument-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/space-grotesk-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/space-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
   :root { --black:#0A0A0A; --navy:#0D1B2A; --navy2:#1a2d42; --gold:#c9a227; --white:#fff;
           --gray50:#fafafa; --gray100:#f5f5f5; --gray200:#e5e5e5; --gray400:#a3a3a3; --gray500:#6B6B6B; }
@@ -77,7 +77,7 @@
   .toast { position:fixed; top:18px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:14px 26px; border-radius:12px; box-shadow:0 16px 40px rgba(0,0,0,.35); font-size:14px; z-index:99; display:none; }
 </style>
 <link rel="stylesheet" href="/adtl-polish.css?v=20260906"/>
-<link rel="stylesheet" href="/adtl-elegant.css?v=20261015"/>
+<link rel="stylesheet" href="/adtl-elegant.css?v=20261207"/>
 <link rel="stylesheet" href="/adtl-cards.css?v=20260911-3"/>
 <link rel="stylesheet" href="/assets/site-logo-20260919.css">
 </head>
@@ -101,7 +101,7 @@
     <div class="grid">
 
       <div class="card">
-        <div class="media"><img src="/assets/shop/en-checklist.png" alt="Free checklist" loading="lazy"/>
+        <div class="media"><img src="/assets/shop/en-checklist.webp" alt="Free checklist" loading="lazy"/>
           <div class="badges"><span class="b-green">FREE</span></div></div>
         <div class="body">
           <h3>The 10 documents you need to clear your car in Cotonou</h3>
@@ -112,7 +112,7 @@
       </div>
 
       <div class="card" id="card-enguide">
-        <div class="media"><img src="/assets/shop/en-duty-guide.png" alt="Benin car import duty guide" loading="lazy"/>
+        <div class="media"><img src="/assets/shop/en-duty-guide.webp" alt="Benin car import duty guide" loading="lazy"/>
           <div class="badges"><span class="b-dark">E-book 2026</span><span class="b-red">-60%</span></div></div>
         <div class="body">
           <h3>Benin Car Import Duties 2026 — The Complete English Guide</h3>
@@ -126,7 +126,7 @@
       </div>
 
       <div class="card star" id="card-enref">
-        <div class="media"><img src="/assets/shop/en-reference.png" alt="Customs value reference" loading="lazy"/>
+        <div class="media"><img src="/assets/shop/en-reference.webp" alt="Customs value reference" loading="lazy"/>
           <div class="badges"><span class="b-dark">PDF + Excel</span></div></div>
         <div class="body">
           <h3>2026 Customs Value Reference — 2,253 vehicles (Benin)</h3>
@@ -140,7 +140,7 @@
       </div>
 
       <div class="card" id="card-enplay">
-        <div class="media"><img src="/assets/shop/en-playbook.png" alt="USA to Cotonou playbook" loading="lazy"/>
+        <div class="media"><img src="/assets/shop/en-playbook.webp" alt="USA to Cotonou playbook" loading="lazy"/>
           <div class="badges"><span class="b-dark">Playbook</span><span class="b-red">NEW</span></div></div>
         <div class="body">
           <h3>USA &amp; Canada to Cotonou — The Car Shipper's Playbook</h3>
@@ -154,7 +154,7 @@
       </div>
 
       <div class="card" id="card-enpack">
-        <div class="media"><img src="/assets/shop/en-reference.png" alt="Complete English pack" loading="lazy"/>
+        <div class="media"><img src="/assets/shop/en-reference.webp" alt="Complete English pack" loading="lazy"/>
           <div class="badges"><span class="b-dark">Bundle</span><span class="b-red">-30%</span></div></div>
         <div class="body">
           <h3>THE COMPLETE ENGLISH PACK — all 3 products</h3>
