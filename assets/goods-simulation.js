@@ -114,20 +114,23 @@
     if(!flow.remember(RECEIPTS,record))flow.download('Sauvegarde-simulation-'+data.transactionId+'.json',JSON.stringify(record));
     if(order?.orderId)flow.save(ORDERS,list(ORDERS).filter(o=>o.orderId!==order.orderId));
     pending=null;await restoreInput(data.input,record.description);render(data);refreshHistory();status('Paiement confirmé. Retrouvez votre rapport sur cet appareil sans repayer.');
-    if(data.notificationStatus==='pending'&&data.customer?.email)await sendReportEmail(data.customer.email);
+    if(data.notificationStatus==='pending'&&data.customer?.email)sendReportEmail(data.customer.email);
   }
+  let emailSending=false;
   async function sendReportEmail(email){
-    if(!paid?.receiptToken)return;
+    if(!paid?.receiptToken||emailSending)return;
+    emailSending=true;el('goods-email-retry').hidden=true;
     const source=paid,stillCurrent=()=>paid?.transactionId===source.transactionId&&fp(input())===fp(source.input);
-    el('goods-email-status').textContent='Envoi de votre rapport PDF à '+email+'…';
+    el('goods-email-status').textContent='Envoi du rapport à '+email+' en cours. Cela peut prendre jusqu’à deux minutes : gardez cette page ouverte. Votre PDF est déjà téléchargeable.';
     const keep=job=>{if(stillCurrent())paid={...source,receiptToken:job.receiptToken,customer:job.customer,notificationStatus:job.notificationStatus,emailDeliveryStatus:job.emailDeliveryStatus};flow.remember(RECEIPTS,{receiptToken:job.receiptToken,transactionId:source.transactionId,input:source.input,description:source.result.input.description});};
     try{const sent=await flow.deliverReportEmail(API,source.receiptToken,email,keep);keep(sent);if(stillCurrent()){el('goods-email-status').textContent=flow.reportEmailMessage(sent);el('goods-email-retry').hidden=true;}}
     catch(error){if(stillCurrent()){el('goods-email-status').textContent=error.message;el('goods-email-retry').hidden=false;}}
+    finally{emailSending=false;}
   }
   async function resendReportEmail(){
     if(busy||widgetOpen||!paid)return;
     const field=el('goods-report-email');if(!field.reportValidity())return;
-    setBusy(true);try{await sendReportEmail(field.value.trim());}finally{setBusy(false);}
+    await sendReportEmail(field.value.trim());
   }
   async function restore(record){if(busy||widgetOpen)return;setBusy(true);status('Récupération du rapport payé…');try{const data=await flow.request(API,'result',{receiptToken:record.receiptToken});await accept(data,record);}catch(error){status(error.message);}finally{setBusy(false);}}
   async function verify(){
@@ -189,12 +192,15 @@
     const data=paid;el('goods-pdf').disabled=true;el('goods-pdf-status').textContent='Préparation du PDF…';
     try{
       const report=await flow.request(API,'report',{receiptToken:data.receiptToken});
-      if(paid!==data||fp(data.input)!==fp(input()))throw Error('La simulation a changé. Rouvrez le rapport souhaité.');
-      paid={...data,receiptToken:report.receiptToken,notificationStatus:report.notificationStatus,emailDeliveryStatus:report.emailDeliveryStatus};
-      flow.remember(RECEIPTS,{receiptToken:report.receiptToken,transactionId:data.transactionId,input:data.input,description:data.result.input.description});
+      if(paid?.transactionId!==data.transactionId||fp(data.input)!==fp(input()))throw Error('La simulation a changé. Rouvrez le rapport souhaité.');
       flow.downloadReportFile(report);
-      el('goods-email-status').textContent=flow.reportEmailMessage(report);
-      el('goods-email-retry').hidden=report.notificationStatus!=='pending';
+      // Un envoi par e-mail en cours garde son propre reçu et son propre message.
+      if(!emailSending&&paid.receiptToken===data.receiptToken){
+        paid={...data,receiptToken:report.receiptToken,notificationStatus:report.notificationStatus,emailDeliveryStatus:report.emailDeliveryStatus};
+        flow.remember(RECEIPTS,{receiptToken:report.receiptToken,transactionId:data.transactionId,input:data.input,description:data.result.input.description});
+        el('goods-email-status').textContent=flow.reportEmailMessage(report);
+        el('goods-email-retry').hidden=report.notificationStatus!=='pending';
+      }
       el('goods-pdf-status').textContent='Téléchargement lancé. Consultez les téléchargements de votre navigateur.';
       if(report.notificationStatus==='pending')status('Votre rapport est disponible. L’envoi par e-mail sera réessayé à la prochaine ouverture.');
       flow.track('pdf_download_started','goods');

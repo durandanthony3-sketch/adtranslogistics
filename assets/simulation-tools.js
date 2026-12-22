@@ -29,6 +29,12 @@
     if(String.fromCharCode(...bytes.slice(0,5))!=='%PDF-')throw Error('Le PDF reçu est incomplet. Réessayez.');
     download(report.filename,bytes,'application/pdf');
   }
+  function reportFile(report) {
+    return new File([Uint8Array.from(atob(report.contentBase64),c=>c.charCodeAt(0))],report.filename,{type:'application/pdf'});
+  }
+  function canShareFiles() {
+    try{return !!navigator.canShare&&navigator.canShare({files:[new File([new Uint8Array([37,80,68,70])],'rapport.pdf',{type:'application/pdf'})]});}catch(_){return false;}
+  }
   function reportEmailMessage(data) {
     const email=data?.customer?.email||data?.email;
     if(!email)return 'Ce rapport ancien ne comporte pas d’adresse e-mail enregistrée. Téléchargez-le ou contactez AD TRANS LOGISTICS pour un envoi.';
@@ -54,12 +60,12 @@
       await new Promise((resolve,reject)=>{
         const cleanup=()=>{clearTimeout(timer);window.removeEventListener('message',accepted);};
         const accepted=event=>{if(event.origin===location.origin&&event.source===frame.contentWindow&&event.data?.type==='adtl-report-email-accepted'&&event.data.attempt===submission.attempt){cleanup();resolve();}};
-        const timer=setTimeout(()=>{cleanup();reject(Error('L’envoi par e-mail n’a pas pu être confirmé. Réessayez ; votre PDF reste disponible.'));},30000);
+        const timer=setTimeout(()=>{cleanup();reject(Error('L’envoi par e-mail n’a pas pu être confirmé. Il est peut-être déjà arrivé : vérifiez votre boîte et les courriers indésirables. Votre PDF reste téléchargeable ici.'));},150000);
         window.addEventListener('message',accepted);
         try{form.submit();}catch(error){cleanup();reject(error);}
       });
       return await request(api,'emailConfirm',{receiptToken:job.receiptToken,attempt:submission.attempt});
     }finally{form.remove();frame.remove();}
   }
-  root.ADTLFlow={read,save,remember,request,track,step,available,download,downloadReportFile,reportEmailMessage,deliverReportEmail};
+  root.ADTLFlow={read,save,remember,request,track,step,available,download,downloadReportFile,reportEmailMessage,deliverReportEmail,reportFile,canShareFiles};
 })(window);
