@@ -11,6 +11,7 @@
     'inp-transaction-value', 'sel-transaction-currency', 'sel-transaction-basis'];
   const el = id => document.getElementById(id);
   let config = null, configPromise = null, widgetPromise = null;
+  let emailSending = false, sharedFile = null;
   let busy = false, widgetOpen = false, restoring = false, activeOrder = null;
   let pending = read(PENDING_KEY), receipt = read(RECEIPT_KEY), authorizedResult = null, authorizedFingerprint = null, authorizedCustomer = null;
   function read(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { return null; } }
@@ -55,7 +56,7 @@
     const study = window.isNewVehicle() || window.needsVehicleReview();
     const paid = paidOK();
     el('sim-new-calculation').disabled = busy || widgetOpen;
-    el('sim-email-send').disabled = busy || widgetOpen;
+    el('sim-email-send').disabled = busy || widgetOpen || emailSending;
     el('sim-history-open').disabled = busy || widgetOpen;
     const button = el('btn-calculate');
     button.disabled = busy || widgetOpen || (!study && !paid && !enabled);
@@ -104,7 +105,9 @@
     if (invalid) {
       if (showErrors) {
         el(invalid).classList.add('input-error'); el(invalid).setAttribute('aria-invalid', 'true'); el(invalid).focus();
-        el('calc-feedback').textContent = 'Complétez les champs obligatoires avec des valeurs valides avant de continuer.';
+        const labels = { 'sel-marque': 'la marque', 'sel-modele': 'le modèle', 'inp-annee': 'l’année', 'sel-origine': 'le pays ou la zone d’achat', 'inp-transaction-value': 'le prix d’achat', 'inp-fret': 'le fret' };
+        const missing = required.concat(invalid === 'inp-fret' ? ['inp-fret'] : []).filter(id => !el(id).value || !el(id).checkValidity());
+        el('calc-feedback').textContent = 'Il reste à compléter : ' + missing.map(id => labels[id] || id).join(', ') + '.';
       }
       return null;
     }
@@ -270,26 +273,31 @@
     flow.step(3);flow.track('result_viewed','vehicle');
     el('sticky-unlock').style.display = 'none'; document.body.classList.remove('has-sticky');
     el('res-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if(data.notificationStatus==='pending'&&data.customer?.email)await sendReportEmail(data.customer.email);
+    if(data.notificationStatus==='pending'&&data.customer?.email)sendReportEmail(data.customer.email);
   }
   async function sendReportEmail(email) {
-    if(!receipt?.receiptToken)return;
-    el('sim-email-status').textContent='Envoi de votre rapport PDF à '+email+'…';
+    if(!receipt?.receiptToken||emailSending)return;
+    const sourceId=receipt.transactionId, current=()=>receipt?.transactionId===sourceId;
+    emailSending=true;el('sim-email-send').disabled=true;el('sim-notification-retry').hidden=true;el('sim-notification-status').hidden=true;
+    el('sim-email-status').textContent='Envoi du rapport à '+email+' en cours. Cela peut prendre jusqu’à deux minutes : gardez cette page ouverte. Votre PDF est déjà téléchargeable.';
     const keep=job=>{
+      if(!current())return;
       receipt={...receipt,receiptToken:job.receiptToken,customer:job.customer,notificationStatus:job.notificationStatus,emailDeliveryStatus:job.emailDeliveryStatus};
       save(RECEIPT_KEY,receipt);flow.remember(HISTORY_KEY,receipt);
       if(job.customer){authorizedCustomer=Object.freeze({...job.customer});window.ADTLClientContact.set(job.customer);}
     };
     try{
       const sent=await flow.deliverReportEmail(API,receipt.receiptToken,email,keep);keep(sent);
+      if(!current())return;
       el('sim-email-status').textContent=flow.reportEmailMessage(sent);
       el('sim-notification-retry').hidden=true;el('sim-notification-status').hidden=true;
-    }catch(error){el('sim-email-status').textContent=error.message;el('sim-notification-retry').hidden=false;el('sim-notification-status').hidden=false;}
+    }catch(error){if(!current())return;el('sim-email-status').textContent=error.message;el('sim-notification-retry').hidden=false;el('sim-notification-status').hidden=false;}
+    finally{emailSending=false;el('sim-email-send').disabled=busy||widgetOpen;}
   }
   async function resendReportEmail(){
     if(busy||widgetOpen||!paidOK())return;
     const field=el('sim-report-email');if(!field.reportValidity())return;
-    busy=true;refreshButtons();try{await sendReportEmail(field.value.trim());}finally{busy=false;refreshButtons();}
+    await sendReportEmail(field.value.trim());
   }
   async function verifyPending() {
     if (busy || !pending?.transactionId || !pending?.orderToken) return;
@@ -395,13 +403,33 @@
       const saved = receipt;
       const report = await request('report', { receiptToken: saved.receiptToken });
       if (!paidOK() || receipt.transactionId !== saved.transactionId) throw Error('La simulation a changé. Rouvrez le rapport souhaité.');
-      receipt = { ...saved, receiptToken: report.receiptToken, notificationStatus: report.notificationStatus, emailDeliveryStatus: report.emailDeliveryStatus };
-      save(RECEIPT_KEY, receipt); flow.remember(HISTORY_KEY, receipt);
-      el('sim-notification-retry').hidden = report.notificationStatus !== 'pending';
-      el('sim-notification-status').hidden = report.notificationStatus !== 'pending';
-      el('sim-email-status').textContent = flow.reportEmailMessage(report);
+      // Un envoi par e-mail en cours garde son propre reçu et son propre message.
+      if (!emailSending && receipt.receiptToken === saved.receiptToken) {
+        receipt = { ...saved, receiptToken: report.receiptToken, notificationStatus: report.notificationStatus, emailDeliveryStatus: report.emailDeliveryStatus };
+        save(RECEIPT_KEY, receipt); flow.remember(HISTORY_KEY, receipt);
+        el('sim-notification-retry').hidden = report.notificationStatus !== 'pending';
+        el('sim-notification-status').hidden = report.notificationStatus !== 'pending';
+        el('sim-email-status').textContent = flow.reportEmailMessage(report);
+      }
       flow.downloadReportFile(report);
       return report.filename;
+    },
+    async shareReport() {
+      if (!paidOK() || !receipt?.receiptToken) return;
+      const button = el('sim-share'), id = receipt.transactionId;
+      try {
+        if (sharedFile?.id !== id) {
+          button.disabled = true; button.textContent = 'Préparation du PDF…';
+          const report = await request('report', { receiptToken: receipt.receiptToken });
+          if (receipt.transactionId !== id) return;
+          sharedFile = { id, file: flow.reportFile(report) };
+        }
+        await navigator.share({ files: [sharedFile.file], title: 'Rapport de simulation AD TRANS LOGISTICS' });
+        button.textContent = 'Partager le PDF (WhatsApp, e-mail…)';
+      } catch (error) {
+        // Le téléphone demande un nouvel appui quand la préparation a duré quelques secondes.
+        button.textContent = error.name === 'NotAllowedError' ? 'PDF prêt : appuyez pour partager' : 'Partager le PDF (WhatsApp, e-mail…)';
+      } finally { button.disabled = false; }
     },
     customer: () => authorizedCustomer,
     authorized: result => result === authorizedResult && paidOK(),
@@ -412,6 +440,7 @@
     el(id).addEventListener('change', inputChanged);
   });
 
+  if(flow.canShareFiles()){el('sim-share').hidden=false;el('sim-share').addEventListener('click',()=>window.ADTLSimulatorPayment.shareReport());}
   el('sim-restore').addEventListener('click', ()=>restoreReceipt());
   el('sim-new-calculation').addEventListener('click', newCalculation);
   el('sim-email-send').addEventListener('click',resendReportEmail);

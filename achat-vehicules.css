@@ -103,7 +103,7 @@ img {
 }
 
 .brand-name small {
-  color: #9a9a9a;
+  color: #6b6b6b;
   font-size: 1rem;
   font-weight: 500;
 }
@@ -234,7 +234,7 @@ textarea:focus {
 
 .eyebrow {
   align-items: center;
-  color: #9a9a9a;
+  color: #6b6b6b;
   display: inline-flex;
   font-size: 0.74rem;
   font-weight: 800;
@@ -272,7 +272,7 @@ textarea:focus {
 }
 
 .hero h1 em {
-  color: #9f9f9f;
+  color: #6b6b6b;
   display: block;
   font-style: italic;
   font-weight: 400;
@@ -429,7 +429,7 @@ textarea {
 }
 
 .search-field svg {
-  color: #9a9a9a;
+  color: #6b6b6b;
   left: 18px;
   pointer-events: none;
   position: absolute;

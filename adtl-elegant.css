@@ -143,3 +143,23 @@
 body.adtl-elegant { --gray400: #6b6b6b; }
 .bg-red-500 { background-color: #dc2626; }
 .sp-doc div small { color: #636363 !important; }
+
+/* Accueil sur téléphone : accès direct aux parcours, produits en défilement latéral. */
+@media (max-width: 760px) {
+  .adtl-elegant.adtl-home #accueil { padding-top: 104px !important; padding-bottom: 32px !important; }
+  .adtl-elegant.adtl-home #hero-grid h1 { margin-bottom: 16px !important; }
+  .adtl-elegant.adtl-home #accueil .hero-actions .btn { width: 100%; }
+  .adtl-elegant.adtl-home .hero-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 18px; }
+  .adtl-elegant.adtl-home .hero-kpis > div > div:first-child { font-size: 22px !important; }
+  .adtl-elegant.adtl-home .hero-kpis > div > div:last-child { font-size: 10.5px !important; letter-spacing: .02em !important; }
+  .adtl-elegant.adtl-home #parcours-rapides > div > div:first-child { margin-bottom: 18px !important; }
+  .adtl-elegant.adtl-home #parcours-rapides > div > div:first-child p { display: none; }
+  .adtl-elegant.adtl-home #formation-grid { display: flex !important; gap: 14px !important; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -24px; padding: 4px 24px 18px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .adtl-elegant.adtl-home #formation-grid > * { flex: 0 0 78%; scroll-snap-align: center; opacity: 1 !important; transform: none !important; }
+  .adtl-elegant.adtl-home section[id] { scroll-margin-top: 88px; }
+}
+
+/* Champs à 16 px sur téléphone : l'écran ne zoome plus à chaque saisie. */
+@media (max-width: 900px) {
+  .adtl-elegant :is(select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])) { font-size: 16px !important; }
+}

@@ -58,13 +58,17 @@
   .adtl-elegant.adtl-home #parcours-rapides .quick-path-card { min-height: 350px; padding: 28px; }
   .adtl-elegant.adtl-home #parcours-rapides .quick-path-card h3 { font-size: 22px; min-height: 2.56em; }
 }
+/* Téléphone : une ligne par parcours, les cinq choix tiennent dans un écran. */
 @media (max-width: 600px) {
-  .adtl-elegant.adtl-home #parcours-rapides .quick-path-grid { gap: 18px; }
-  .adtl-elegant.adtl-home #parcours-rapides .quick-path-card { min-height: 0; padding: 26px; }
-  .adtl-elegant.adtl-home #parcours-rapides .quick-path-top { margin-bottom: 22px; }
-  .adtl-elegant.adtl-home #parcours-rapides .quick-path-card h3 { font-size: 23px; min-height: 0; margin-bottom: 12px; }
-  .adtl-elegant.adtl-home #parcours-rapides .quick-path-card p { font-size: 14px; margin-bottom: 24px; }
-  .adtl-elegant.adtl-home #parcours-rapides .quick-path-footer { font-size: 12px; }
+  .adtl-elegant.adtl-home #parcours-rapides .quick-path-grid { gap: 10px; }
+  .adtl-elegant.adtl-home #parcours-rapides .quick-path-card { display: grid; grid-template-columns: 48px minmax(0, 1fr) 34px; column-gap: 14px; align-items: center; min-height: 0; padding: 14px 16px; border-radius: 18px; }
+  .adtl-elegant.adtl-home #parcours-rapides .quick-path-top { margin: 0; grid-column: 1; grid-row: 1 / span 2; }
+  .adtl-elegant.adtl-home #parcours-rapides .quick-path-icon { width: 48px; height: 48px; border-radius: 14px; }
+  .adtl-elegant.adtl-home #parcours-rapides .quick-path-icon svg { width: 32px; height: 32px; }
+  .adtl-elegant.adtl-home #parcours-rapides :is(.quick-path-number, .quick-path-type, .quick-path-footer > span:first-child) { display: none; }
+  .adtl-elegant.adtl-home #parcours-rapides .quick-path-card h3 { grid-column: 2; font-size: 17px; line-height: 1.3; min-height: 0; margin: 0; align-self: end; }
+  .adtl-elegant.adtl-home #parcours-rapides .quick-path-card p { grid-column: 2; font-size: 13px; line-height: 1.45; margin: 3px 0 0; align-self: start; }
+  .adtl-elegant.adtl-home #parcours-rapides .quick-path-footer { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding: 0; border: 0; justify-content: flex-end; }
 }
 @media (prefers-reduced-motion: reduce) {
   .adtl-elegant.adtl-home #parcours-rapides :is(.quick-path-card, .quick-path-icon, .quick-path-arrow) { transition: none !important; transform: none !important; }

@@ -91,7 +91,11 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--black);}
 .field textarea{resize:vertical;min-height:100px;}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-@media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+@media(max-width:640px){.grid2{grid-template-columns:1fr;gap:0;}}
+.plus-infos{margin:0 0 16px;border:1px solid var(--gray200);border-radius:10px;padding:0 14px;}
+.plus-infos summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--gray600);padding:13px 0;min-height:44px;}
+@media(max-width:900px){.field input,.field select,.field textarea{font-size:16px;}}
+@media(max-width:640px){.page-hero{padding:92px 20px 26px;}.page-hero p{font-size:15px;}.form-section{display:flex;flex-direction:column;padding:20px 16px 40px;}.form-card{padding:22px 18px;order:1;}.success-msg{order:1;}.info-cards{order:2;margin:20px 0 0;}}
 
 .btn-submit{width:100%;padding:14px 24px;background:var(--black);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:opacity .2s;}
 .btn-submit:hover{opacity:.85;}
@@ -123,9 +127,9 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;}
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://www.adtranslogistics.com/icons/og-cover.png"/>
 <link rel="stylesheet" href="/adtl-polish.css?v=20260906"/>
-<link rel="stylesheet" href="/adtl-elegant.css?v=20261207"/>
+<link rel="stylesheet" href="/adtl-elegant.css?v=20261223"/>
 <link rel="stylesheet" href="/adtl-cards.css?v=20260911-3"/>
-<link rel="stylesheet" href="/assets/site-logo-20260919.css">
+<link rel="stylesheet" href="/assets/site-logo-20260919.css?v=20261223">
 </head>
 <body class="adtl-elegant adtl-modern">
 
@@ -263,7 +267,7 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;}
         <a href="/demande?service=importation" class="mob-link"><svg class="mob-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> Importation</a>
         <a href="/demande?service=exportation" class="mob-link"><svg class="mob-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> Exportation</a>
         <a href="/demande?service=transit" class="mob-link"><svg class="mob-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Transit</a>
-        <a href="/demande?service=depotage" class="mob-link"><svg class="mob-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Depotage</a>
+        <a href="/demande?service=depotage" class="mob-link"><svg class="mob-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Dépotage</a>
         <div class="mob-expandable" style="border-top:2px solid var(--gray100);margin-top:4px;">
             <button onclick="this.parentElement.classList.toggle('mob-open')" class="mob-link" style="width:100%;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
                 <span style="display:flex;align-items:center;gap:12px;"><svg class="mob-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg> Boutique</span>
@@ -276,7 +280,7 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;}
         </div>
     </div>
     <div style="padding:20px 20px 16px;display:flex;flex-direction:column;gap:10px;">
-        <a href="https://wa.me/2290197500555?text=Bonjour%20AD%20TRANS%20LOGISTICS" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:9999px;border:1.5px solid #E5E5E5;font-size:14px;font-weight:600;color:#25D366;text-decoration:none;">
+        <a href="https://wa.me/2290197500555?text=Bonjour%20AD%20TRANS%20LOGISTICS" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:9999px;border:1.5px solid #E5E5E5;font-size:14px;font-weight:600;color:#0B7A3B;text-decoration:none;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#25D366" style="width:18px;height:18px;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.345.223-.643.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
             WhatsApp
         </a>
@@ -291,7 +295,7 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;}
             <span id="hero-tag">Soumettre une demande</span>
         </div>
         <h1 id="hero-title">Soumettre une demande</h1>
-        <p id="hero-desc">Remplissez le formulaire ci-dessous et notre equipe vous contactera sous 24h.</p>
+        <p id="hero-desc">Remplissez le formulaire : notre équipe vous répond sous 24 h ouvrées.</p>
     </div>
 </section>
 
@@ -322,7 +326,7 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;}
                     <option value="Transport en conteneur — USA, Europe, Chine">Transport en conteneur — USA, Europe, Chine</option>
                     <option value="Exportation">Exportation</option>
                     <option value="Transit douanier">Transit douanier</option>
-                    <option value="Depotage">Depotage</option>
+                    <option value="Depotage">Dépotage</option>
                     <option value="Marchandise - Import">Marchandise - Import</option>
                     <option value="Marchandise - Export">Marchandise - Export</option>
                     <option value="Marchandise - Transit">Marchandise - Transit</option>
@@ -413,35 +417,33 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;}
                     <input type="text" name="Prenom" id="f-prenom" placeholder="Jean" maxlength="80" autocomplete="given-name" required/>
                 </div>
             </div>
-            <div class="field">
-                <label for="f-societe">Societe</label>
-                <input type="text" name="Societe" id="f-societe" placeholder="Nom de votre societe"/>
-            </div>
             <div class="grid2">
                 <div class="field">
-                    <label for="f-email">Email *</label>
-                    <input type="email" name="Email" id="f-email" placeholder="votre@email.com" required/>
+                    <label for="f-email">E-mail *</label>
+                    <input type="email" name="Email" id="f-email" placeholder="votre@email.com" autocomplete="email" inputmode="email" required/>
                 </div>
                 <div class="field">
-                    <label for="f-tel">Telephone *</label>
+                    <label for="f-tel">Téléphone / WhatsApp *</label>
                     <input type="tel" name="Telephone" id="f-tel" placeholder="+229 01 XX XX XX" maxlength="25" autocomplete="tel" required/>
                 </div>
             </div>
             <div id="standard-logistics-fields">
             <div class="field">
                 <label for="f-marchandise">Description de la marchandise</label>
-                <input type="text" name="Marchandise" id="f-marchandise" placeholder="Nature, type, reference..."/>
+                <input type="text" name="Marchandise" id="f-marchandise" placeholder="Nature, type, référence..."/>
             </div>
             <div class="grid2">
                 <div class="field">
                     <label for="f-origine">Pays d'origine</label>
-                    <input type="text" name="Origine" id="f-origine" placeholder="Ex: France, Chine, USA..."/>
+                    <input type="text" name="Origine" id="f-origine" placeholder="Ex : France, Chine, USA..."/>
                 </div>
                 <div class="field">
                     <label for="f-destination">Pays de destination</label>
-                    <input type="text" name="Destination" id="f-destination" placeholder="Ex: Benin, Togo, Niger..."/>
+                    <input type="text" name="Destination" id="f-destination" placeholder="Ex : Bénin, Togo, Niger..."/>
                 </div>
             </div>
+            <details class="plus-infos" id="plus-infos">
+                <summary>Ajouter le poids ou l’incoterm (facultatif)</summary>
             <div class="grid2">
                 <div class="field">
                     <label for="f-poids">Poids / Volume</label>
@@ -456,10 +458,15 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;}
                     </select>
                 </div>
             </div>
+            </details>
             </div>
             <div class="field">
-                <label for="f-details">Details complementaires</label>
+                <label for="f-details">Votre message</label>
                 <textarea name="Details" id="f-details" placeholder="Toute information utile pour traiter votre demande..."></textarea>
+            </div>
+            <div class="field">
+                <label for="f-societe">Société (facultatif)</label>
+                <input type="text" name="Societe" id="f-societe" placeholder="Nom de votre société" autocomplete="organization"/>
             </div>
             <button type="submit" class="btn-submit" id="btn-submit">Envoyer la demande</button>
         </form>
@@ -468,9 +475,9 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;}
     <!-- Success message -->
     <div class="success-msg" id="success-msg">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        <h3>Demande envoyee avec succes !</h3>
-        <p>Notre equipe traitera votre demande et vous contactera sous 24h.</p>
-        <a href="/" style="display:inline-block;margin-top:20px;padding:12px 28px;background:var(--black);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;">Retour a l'accueil</a>
+        <h3>Demande envoyée</h3>
+        <p>Notre équipe vous répond sous 24 h ouvrées.</p>
+        <a href="/" style="display:inline-block;margin-top:20px;padding:12px 28px;background:var(--black);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;">Retour à l’accueil</a>
     </div>
 </section>
 
@@ -497,8 +504,8 @@ document.getElementById('hamburger').addEventListener('click',openMobile);
 const SERVICES = {
     'importation': {
         title: 'Importation',
-        desc: 'Soumettez votre demande d\'importation de marchandises au Benin.',
-        docs: ['Facture commerciale','Connaissement (BL) ou LTA','Liste de colisage','Certificat d\'origine','Licence / autorisation d\'import','Bon a enlever'],
+        desc: 'Soumettez votre demande d\'importation de marchandises au Bénin.',
+        docs: ['Facture commerciale','Connaissement (BL) ou LTA','Liste de colisage','Certificat d\'origine','Licence / autorisation d\'import','Bon à enlever'],
         select: 'Importation'
     },
     'colis': {
@@ -516,32 +523,32 @@ const SERVICES = {
     },
     'exportation': {
         title: 'Exportation',
-        desc: 'Soumettez votre demande d\'exportation de marchandises depuis le Benin.',
-        docs: ['Facture commerciale / Pro-forma','Certificat d\'origine','Certificat phytosanitaire (si applicable)','Licence d\'exportation','Declaration en douane','Connaissement (BL)'],
+        desc: 'Soumettez votre demande d\'exportation de marchandises depuis le Bénin.',
+        docs: ['Facture commerciale / Pro-forma','Certificat d\'origine','Certificat phytosanitaire (si applicable)','Licence d\'exportation','Déclaration en douane','Connaissement (BL)'],
         select: 'Exportation'
     },
     'transit': {
         title: 'Transit douanier',
-        desc: 'Soumettez votre demande de transit douanier vers les pays de la sous-region.',
-        docs: ['Declaration de transit (T1)','Garantie de transit','Connaissement (BL) ou LTA','Facture commerciale','Certificat d\'origine','Bon de livraison'],
+        desc: 'Soumettez votre demande de transit douanier vers les pays de la sous-région.',
+        docs: ['Déclaration de transit (T1)','Garantie de transit','Connaissement (BL) ou LTA','Facture commerciale','Certificat d\'origine','Bon de livraison'],
         select: 'Transit douanier'
     },
     'depotage': {
-        title: 'Depotage',
-        desc: 'Soumettez votre demande de depotage de conteneurs au port de Cotonou.',
-        docs: ['Bon a enlever','Connaissement (BL)','Facture commerciale','Liste de colisage','Declaration en douane','Attestation d\'importation'],
+        title: 'Dépotage',
+        desc: 'Soumettez votre demande de dépotage de conteneurs au port de Cotonou.',
+        docs: ['Bon à enlever','Connaissement (BL)','Facture commerciale','Liste de colisage','Déclaration en douane','Attestation d\'importation'],
         select: 'Depotage'
     },
     'marchandise-import': {
         title: 'Calcul droits - Marchandise Import',
-        desc: 'Demandez un calcul de droits de douane pour vos marchandises a l\'import.',
-        docs: ['Facture commerciale','Description detaillee de la marchandise','Code SH / Position tarifaire','Poids et volume','Pays d\'origine'],
+        desc: 'Demandez un calcul de droits de douane pour vos marchandises à l\'import.',
+        docs: ['Facture commerciale','Description détaillée de la marchandise','Code SH / Position tarifaire','Poids et volume','Pays d\'origine'],
         select: 'Marchandise - Import'
     },
     'marchandise-export': {
         title: 'Calcul droits - Marchandise Export',
-        desc: 'Demandez un calcul de droits pour vos marchandises a l\'export.',
-        docs: ['Facture commerciale','Description detaillee de la marchandise','Pays de destination','Certificat d\'origine','Poids et volume'],
+        desc: 'Demandez un calcul de droits pour vos marchandises à l\'export.',
+        docs: ['Facture commerciale','Description détaillée de la marchandise','Pays de destination','Certificat d\'origine','Poids et volume'],
         select: 'Marchandise - Export'
     },
     'vehicule-chine': {
@@ -715,6 +722,16 @@ function prefillVehicleRequest() {
 }
 prefillVehicleRequest();
 
+// Précisions déjà renseignées par un simulateur : le bloc facultatif s'ouvre tout seul.
+window.addEventListener('load', () => {
+    if (document.getElementById('f-poids').value) document.getElementById('plus-infos').open = true;
+});
+// Après un envoi confirmé, seul le message de confirmation reste affiché.
+document.addEventListener('adtl:demande-envoyee', () => {
+    document.getElementById('info-section').style.display = 'none';
+    document.getElementById('form-title').textContent = 'Merci';
+});
+
 // Set redirect URL
 document.getElementById('form-next').value = window.location.origin + '/demande?service=' + (service||'') + '&sent=1';
 
@@ -726,10 +743,11 @@ if (params.get('sent') === '1') {
     sm.classList.add('show');
 }
 </script>
-<script defer src="/cookie-consent.js?v=5"></script>
-<script src="/assets/lang-suggest.js?v=5" defer></script>
+<script defer src="/cookie-consent.js?v=6"></script>
+<script src="/assets/lang-suggest.js?v=6" defer></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/assets/envoi-demande.js?v=20261223"></script>
 <script defer src="/assets/goods-request.js?v=20260923-container1"></script>
 <script defer src="/assets/youxinpai-request-20260924.js?v=galeries18"></script></body>
 </html>
