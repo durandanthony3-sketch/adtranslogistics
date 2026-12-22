@@ -62,7 +62,7 @@
     el('vehicle-continue-label').textContent = busy ? 'Vérification en cours…' : widgetOpen ? 'Paiement ouvert dans KKiaPay…'
       : study ? (window.isNewVehicle() ? 'Préparer ma demande d’étude' : 'Demander une vérification')
       : paid ? 'Voir mon résultat' : hasTransaction ? 'Vérifier mon paiement'
-      : !enabled ? 'Paiement temporairement indisponible' : 'Vérifier ma simulation — 500 F CFA';
+      : !config ? 'Préparation du paiement…' : !enabled ? 'Paiement temporairement indisponible' : 'Vérifier ma simulation — 500 F CFA';
     el('sticky-unlock').disabled = button.disabled;
     el('sticky-unlock').textContent = hasTransaction ? 'Vérifier mon paiement' : widgetOpen ? 'Paiement ouvert…' : busy ? 'Vérification…' : 'Vérifier ma simulation';
     el('sim-payment-details').hidden = study || paid;

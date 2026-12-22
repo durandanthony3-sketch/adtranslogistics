@@ -582,6 +582,11 @@ body { -webkit-font-smoothing:antialiased; overflow-x:hidden; }
         <span class="material-symbols-outlined" aria-hidden="true">calculate</span>
         <span id="vehicle-continue-label">Vérifier ma simulation — 500 F CFA</span>
       </button>
+      <details style="margin-top:14px;border-top:1px solid #e5e5e5;">
+        <summary style="cursor:pointer;font-weight:600;padding:13px 0;">Voir un exemple de rapport avant de payer</summary>
+        <img src="/assets/exemple-rapport-benin.webp" width="662" height="936" loading="lazy" alt="Première page d’un rapport d’exemple pour un Toyota RAV4 2015 venu des États-Unis" style="width:100%;height:auto;border:1px solid #d4d4d4;"/>
+        <p class="text-xs text-g500" style="margin:8px 0 0;line-height:1.6;">Exemple avec un client fictif. La seconde page détaille les frais annexes et le montant total à prévoir.</p>
+      </details>
       <div class="calc-feedback" id="calc-feedback" role="status" aria-live="polite"></div>
       <p id="sim-payment-status" role="status" aria-live="polite" class="text-sm text-g500" style="line-height:1.6;margin:10px 0 0;"></p>
 
@@ -2651,7 +2656,7 @@ function shareOnWhatsApp() {
 <script defer src="/assets/client-contact.js?v=20260923-email1"></script>
 <script defer src="/assets/vehicle-condition.js?v=20260914"></script>
 <script defer src="/assets/simulation-tools.js?v=20261104"></script>
-<script defer src="/assets/simulator-payment.js?v=20261104"></script>
+<script defer src="/assets/simulator-payment.js?v=20261222"></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
