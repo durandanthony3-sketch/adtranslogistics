@@ -1,21 +1,40 @@
 /* ADTL Pay — agrégateur de paiement (KkiaPay : MTN MoMo, Moov, cartes Visa/Mastercard)
  * ────────────────────────────────────────────────────────────────────────────
- * CONFIGURATION (1 minute) :
- * 1. Créez votre compte marchand sur https://kkiapay.me (gratuit, validation rapide)
- * 2. Dans le tableau de bord KkiaPay : Développeurs → Clés API → copiez la
- *    "Clé publique" (mode LIVE).
- * 3. Collez-la ci-dessous à la place de VOTRE_CLE_PUBLIQUE_KKIAPAY.
- *    ⚠ Ne mettez JAMAIS la clé privée/secrète ici (ce fichier est public).
- * Tant que la clé n'est pas configurée, le site bascule automatiquement sur le
- * paiement manuel MTN MoMo + confirmation WhatsApp (flux actuel).
+ * CLÉ PUBLIQUE : lue sur le serveur (/api/sim-pay?action=config), donc dans la
+ * variable Vercel KKIAPAY_PUBLIC_KEY, comme pour les simulateurs.
+ * Pour changer de clés KkiaPay, modifiez seulement les variables Vercel
+ * KKIAPAY_PUBLIC_KEY, KKIAPAY_PRIVATE_KEY et KKIAPAY_SECRET_KEY, puis redéployez.
+ *    ⚠ N'écrivez jamais de clé dans ce fichier : il est public.
+ * Si le serveur répond que le paiement est désactivé, les pages basculent sur la
+ * commande WhatsApp.
  */
 window.ADTL_PAY = {
-  publicKey: '0f2a63a0d00490f44afdb59b7e4a4886bbbcb6a2',
+  publicKey: '',
   sandbox: false,
+  disabled: false,
   theme: '#0D1B2A',
 
   configured: function () {
-    return !!this.publicKey && this.publicKey.indexOf('VOTRE_CLE') === -1;
+    return !this.disabled;
+  },
+
+  _configuring: null,
+  _configure: function () {
+    var self = this;
+    if (this.publicKey) return Promise.resolve();
+    if (this._configuring) return this._configuring;
+    this._configuring = fetch('/api/sim-pay?action=config', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('config');
+      return r.json();
+    }).then(function (c) {
+      self.disabled = !(c && c.enabled && c.publicKey);
+      if (self.disabled) throw new Error('disabled');
+      self.publicKey = c.publicKey;
+      self.sandbox = c.sandbox === true;
+    });
+    /* Une panne passagère ne doit pas bloquer l'essai suivant. */
+    this._configuring.catch(function () { self._configuring = null; });
+    return this._configuring;
   },
 
   _loading: null,
@@ -46,7 +65,7 @@ window.ADTL_PAY = {
       if (typeof onFailure === 'function') { onFailure(resp); }
       else { alert("Le paiement n'a pas abouti. Utilisez le paiement MTN MoMo manuel ou contactez-nous sur WhatsApp au 01 97 50 05 55."); }
     };
-    this._load().then(function () {
+    Promise.all([this._configure(), this._load()]).then(function () {
       try {
         if (typeof addKkiapayListener === 'function') {
           var okHandler = function (resp) {
@@ -96,3 +115,6 @@ window.ADTL_PAY = {
     } catch (e) {}
   }
 };
+
+/* Clé demandée dès l'ouverture de la page, pour que le clic « Acheter » soit immédiat. */
+window.ADTL_PAY._configure().catch(function () {});
