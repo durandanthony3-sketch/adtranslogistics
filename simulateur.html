@@ -495,7 +495,8 @@ body { -webkit-font-smoothing:antialiased; overflow-x:hidden; }
             <div><label class="sim-label" for="sel-transaction-currency">Devise du prix d’achat</label>
               <select class="sim-input sim-select" id="sel-transaction-currency" onchange="calculate()"><option value="EUR">Euro (EUR)</option><option value="XOF">Franc CFA (XOF)</option><option value="USD">Dollar US (USD)</option><option value="CNY">Yuan (CNY)</option><option value="AED">Dirham (AED)</option><option value="JPY">Yen (JPY)</option><option value="CAD">Dollar canadien (CAD)</option><option value="GBP">Livre sterling (GBP)</option></select></div>
           </div>
-          <div class="text-xs text-g400 mt-1">Indiquez le prix du véhicule hors transport. Ces informations seront reprises dans votre demande d’étude.</div>
+          <div class="text-xs text-g400 mt-1" id="transaction-hint">Indiquez le prix du véhicule hors transport. Ces informations seront reprises dans votre demande d’étude.</div>
+          <button type="button" class="sim-text-button" id="vehicle-study-link" onclick="requestVehicleStudy()" hidden>Pas encore de prix ? Demander une étude sans payer</button>
         </div>
         <!-- Type de véhicule -->
         <div>
@@ -554,7 +555,7 @@ body { -webkit-font-smoothing:antialiased; overflow-x:hidden; }
       </div>
 
       <div class="bg-g50 rounded-xl p-4 text-sm text-g500" id="vehicle-journey-hint" role="status">
-        La valeur de référence est déterminée automatiquement à partir de votre véhicule. Aucun prix d’achat à saisir.
+        La valeur de référence est déterminée automatiquement à partir de votre véhicule.
       </div>
 
       <section id="sim-checkout" class="sim-checkout" hidden aria-labelledby="sim-checkout-title">
@@ -580,7 +581,7 @@ body { -webkit-font-smoothing:antialiased; overflow-x:hidden; }
 
       <button type="button" class="calc-submit" id="btn-calculate" onclick="calculateAndShowResults()">
         <span class="material-symbols-outlined" aria-hidden="true">calculate</span>
-        <span id="vehicle-continue-label">Vérifier ma simulation — 500 F CFA</span>
+        <span id="vehicle-continue-label">Calculer mes droits — 500 F CFA</span>
       </button>
       <details style="margin-top:14px;border-top:1px solid #e5e5e5;">
         <summary style="cursor:pointer;font-weight:600;padding:13px 0;">Voir un exemple de rapport avant de payer</summary>
@@ -1839,8 +1840,21 @@ function updateTransactionControl() {
   if (!box || !inpTransaction) return;
   const useTransaction = usesTransactionValuation();
   const cafMode = useTransaction && getTransactionInput().basis === 'caf';
-  box.style.display = isNewVehicle() ? 'block' : 'none';
-  inpTransaction.required = isNewVehicle();
+  const isNew = isNewVehicle(), usedPrice = !isNew && needsPurchasePrice();
+  box.style.display = isNew || usedPrice ? 'block' : 'none';
+  inpTransaction.required = isNew || usedPrice;
+  // Le calcul immédiat accepte l'euro et le FCFA (parité fixe) ; les autres devises servent à l'étude d'un véhicule neuf.
+  const currency = document.getElementById('sel-transaction-currency');
+  Array.from(currency.options).forEach(function (option) {
+    option.hidden = option.disabled = !isNew && !['EUR', 'XOF'].includes(option.value);
+  });
+  const mode = isNew ? 'neuf' : usedPrice ? 'occasion' : '';
+  if (!inpTransaction.value && box.dataset.mode !== mode) currency.value = usedPrice ? 'XOF' : 'EUR';
+  box.dataset.mode = mode;
+  document.getElementById('transaction-hint').textContent = usedPrice
+    ? 'Indiquez le prix d’achat du véhicule hors transport, comme sur la facture. Prix en dollars : convertissez-le d’abord en francs CFA. Le fret est ajouté automatiquement ; la douane peut retenir une autre valeur.'
+    : 'Indiquez le prix du véhicule hors transport. Ces informations seront reprises dans votre demande d’étude.';
+  document.getElementById('vehicle-study-link').hidden = !usedPrice;
   inpFret.disabled = cafMode;
   if (!useTransaction) {
     inpTransaction.classList.remove('input-error');
@@ -1854,8 +1868,25 @@ function isManualValuation() {
   return window.ADTLLegacyPaidTransaction === true;
 }
 
+// Véhicule d'occasion sans cote (2022 et plus, ou modèle non coté) : le calcul part du prix d'achat.
+function needsPurchasePrice() {
+  if (isNewVehicle()) return false;
+  const annee = Number(inpAnnee.value);
+  if (!selMarque.value || !selModele.value || !annee || !inpAnnee.checkValidity()) return false;
+  const catalogue = window.ADTLSelectedArgus && window.ADTLSelectedArgus.valuation(selMarque.value, selModele.value, annee);
+  if (catalogue) return false;
+  const val = annee >= 2022 ? null : getReferenceOnlyValuation(selMarque.value, selModele.value, annee);
+  return !val;
+}
+
+function getReferenceOnlyValuation(marque, modele, annee) {
+  const legacy = window.ADTLLegacyPaidTransaction;
+  window.ADTLLegacyPaidTransaction = false;
+  try { return getValuation(marque, modele, annee); } finally { window.ADTLLegacyPaidTransaction = legacy; }
+}
+
 function usesTransactionValuation() {
-  return isNewVehicle() || isManualValuation();
+  return isNewVehicle() || isManualValuation() || needsPurchasePrice();
 }
 
 function onValuationSourceChange() {
@@ -2660,9 +2691,9 @@ function shareOnWhatsApp() {
 <script defer src="/assets/material-icons-fallback.js?v=3"></script>
 <script src="/assets/lang-suggest.js?v=6" defer></script>
 <script defer src="/assets/client-contact.js?v=20260923-email1"></script>
-<script defer src="/assets/vehicle-condition.js?v=20260914"></script>
+<script defer src="/assets/vehicle-condition.js?v=20270101"></script>
 <script defer src="/assets/simulation-tools.js?v=20261223"></script>
-<script defer src="/assets/simulator-payment.js?v=20261223"></script>
+<script defer src="/assets/simulator-payment.js?v=20270101"></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

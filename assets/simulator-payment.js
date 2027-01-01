@@ -61,11 +61,11 @@
     const button = el('btn-calculate');
     button.disabled = busy || widgetOpen || (!study && !paid && !enabled);
     el('vehicle-continue-label').textContent = busy ? 'Vérification en cours…' : widgetOpen ? 'Paiement ouvert dans KKiaPay…'
-      : study ? (window.isNewVehicle() ? 'Préparer ma demande d’étude' : 'Demander une vérification')
+      : study ? (window.isNewVehicle() ? 'Préparer ma demande d’étude' : 'Demander une étude')
       : paid ? 'Voir mon résultat' : hasTransaction ? 'Vérifier mon paiement'
-      : !config ? 'Préparation du paiement…' : !enabled ? 'Paiement temporairement indisponible' : 'Vérifier ma simulation — 500 F CFA';
+      : !config ? 'Préparation du paiement…' : !enabled ? 'Paiement temporairement indisponible' : 'Calculer mes droits — 500 F CFA';
     el('sticky-unlock').disabled = button.disabled;
-    el('sticky-unlock').textContent = hasTransaction ? 'Vérifier mon paiement' : widgetOpen ? 'Paiement ouvert…' : busy ? 'Vérification…' : 'Vérifier ma simulation';
+    el('sticky-unlock').textContent = hasTransaction ? 'Vérifier mon paiement' : widgetOpen ? 'Paiement ouvert…' : busy ? 'Vérification…' : 'Calculer mes droits';
     el('sim-payment-details').hidden = study || paid;
     el('sim-retry').hidden = !hasTransaction;
     el('sim-retry').disabled = busy;
@@ -117,7 +117,7 @@
     }
     const valuation = input.valuationSource === 'reference' ? window.getValuation(input.brand, input.model, input.year) : null;
     if (input.valuationSource === 'reference' && (!valuation || valuation.mode === 'transaction')) {
-      if (showErrors) el('calc-feedback').textContent = 'Ce véhicule nécessite une vérification. Cliquez sur « Demander une vérification » : aucun prix d’achat à saisir, aucun paiement de simulation à cette étape.';
+      if (showErrors) el('calc-feedback').textContent = 'Ce véhicule n’a pas de cote de référence. Indiquez votre prix d’achat pour lancer le calcul.';
       return null;
     }
     if (showErrors) el('calc-feedback').textContent = '';
@@ -139,7 +139,8 @@
     if (window.ADTLLegacyPaidTransaction && authorizedFingerprint !== fingerprint(currentInput())) {
       window.ADTLLegacyPaidTransaction = false;
       el('sel-valuation-source').value = 'reference';
-      el('inp-transaction-value').value = '';
+      el('sel-transaction-basis').value = 'fob';
+      if (!window.needsPurchasePrice()) el('inp-transaction-value').value = '';
     }
     if (authorizedResult && !paidOK()) hidePaid();
     if (pending && pending.fingerprint !== fingerprint(currentInput())) {
@@ -198,6 +199,7 @@
     if (input) {
       el('sim-order-summary').textContent = [input.brand, input.model, input.year].join(' ') + ' · ' +
         el('sel-origine').selectedOptions[0].textContent + ' · ' + el('sel-destination').selectedOptions[0].textContent;
+      if (input.transaction) el('sim-order-summary').textContent += ' · Prix d’achat : ' + input.transaction.value.toLocaleString('fr-FR') + (input.transaction.currency === 'XOF' ? ' F CFA' : ' €');
       el('sim-checkout-summary').textContent=el('sim-order-summary').textContent;
       if (!busy && !widgetOpen) status(pending?.transactionId ? 'Un paiement attend sa vérification. Utilisez « Vérifier mon paiement » sans payer à nouveau.'
         : config?.enabled ? ''

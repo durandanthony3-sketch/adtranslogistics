@@ -942,7 +942,7 @@ nav .max-w-\[1440px\] {
 </footer>
 <div id="prodToast"></div>
 
-<script src="/assets/adtl-pay.js?v=4"></script>
+<script src="/assets/adtl-pay.js?v=5"></script>
 <script>
 // ── Navigation (hamburger + reveal) ──
 const hamburger = document.getElementById('hamburger');
@@ -1030,7 +1030,7 @@ function acheter(id) {
 }
 function notifyFree() {
   try {
-    fetch('https://formsubmit.co/ajax/adtranslogistics@hotmail.com', {
+    fetch('/api/demande', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ _subject: 'LEAD — Checklist gratuite téléchargée', Page: 'produits-digitaux' })
     }).catch(function () {});

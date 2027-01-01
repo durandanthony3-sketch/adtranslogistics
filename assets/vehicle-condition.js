@@ -7,11 +7,17 @@
   const newRequired = ['new-brand', 'new-model', 'inp-annee', 'new-energy', 'inp-transaction-value', 'sel-origine'];
   const optionalNumbers = ['new-engine-capacity', 'new-electric-power', 'new-seats'];
 
+  // Sans cote, le calcul part du prix d'achat. L'étude manuelle n'est proposée que si le client la demande
+  // (pas encore de prix) ; elle s'annule dès qu'il saisit un prix ou change de véhicule.
+  let studyVehicle = '';
+  const currentVehicle = () => [text('sel-marque'), text('sel-modele'), text('inp-annee')].join('|');
   function needsVehicleReview() {
-    if (window.isNewVehicle() || window.ADTLLegacyPaidTransaction) return false;
-    if (!text('sel-marque') || !text('sel-modele') || !text('inp-annee') || !el('inp-annee').checkValidity()) return false;
-    const valuation = window.getValuation(text('sel-marque'), text('sel-modele'), Number(text('inp-annee')));
-    return !valuation || valuation.mode === 'transaction';
+    return !!studyVehicle && studyVehicle === currentVehicle() && !text('inp-transaction-value') && !window.ADTLLegacyPaidTransaction && window.needsPurchasePrice();
+  }
+  function requestVehicleStudy() {
+    studyVehicle = currentVehicle();
+    updateVehicleJourney();
+    continueVehicleStudy();
   }
 
   function updateNewEngineFields() {
@@ -28,13 +34,14 @@
     window.updateTransactionControl();
     const review = needsVehicleReview();
     el('vehicle-continue-label').textContent = isNew ? 'Préparer ma demande d’étude'
-      : review ? 'Demander une vérification' : 'Payer 500 F CFA et lancer la simulation';
+      : review ? 'Demander une étude' : 'Calculer mes droits — 500 F CFA';
     el('vehicle-journey-hint').textContent = isNew
       ? 'Vos caractéristiques, votre prix d’achat et vos coordonnées seront repris dans la demande d’étude. Vérifiez-les avant l’envoi.'
-      : review ? 'La référence de ce véhicule doit être vérifiée par notre équipe. Aucun prix d’achat à saisir et aucun paiement de simulation à cette étape.'
+      : review ? 'Notre équipe étudie votre véhicule et vous répond. Aucun paiement à cette étape.'
       : window.ADTLLegacyPaidTransaction ? 'Les paramètres de votre simulation déjà payée ont été restaurés. Votre rapport est disponible ci-dessous.'
-      : 'La valeur de référence est déterminée automatiquement à partir de votre véhicule. Aucun prix d’achat à saisir.';
-    if (review) el('res-empty-message').textContent = 'Une vérification est nécessaire pour ce véhicule. Transmettez ses informations avec le bouton ci-contre.';
+      : window.needsPurchasePrice() ? 'Ce véhicule n’a pas de cote de référence : le calcul se fait à partir de votre prix d’achat.'
+      : 'La valeur de référence est déterminée automatiquement à partir de votre véhicule.';
+    if (review) el('res-empty-message').textContent = 'Transmettez les informations de votre véhicule pour recevoir une étude.';
     if (isNew) {
       el('fret-hint').textContent = 'Cette origine sera reprise dans votre demande d’étude.';
       el('res-empty-message').textContent = 'Complétez les caractéristiques et le prix d’achat pour préparer votre demande d’étude.';
@@ -99,7 +106,7 @@
     window.location.assign('/demande?service=vehicule-' + condition + '&from=simulateur');
   }
 
-  Object.assign(window, { setVehicleCondition, updateVehicleJourney, updateNewEngineFields, needsVehicleReview, continueVehicleStudy });
+  Object.assign(window, { setVehicleCondition, updateVehicleJourney, updateNewEngineFields, needsVehicleReview, continueVehicleStudy, requestVehicleStudy });
   if (new URLSearchParams(window.location.search).get('condition') === 'neuf') setVehicleCondition('neuf');
   else updateVehicleJourney();
 })();

@@ -107,7 +107,7 @@ window.ADTL_PAY = {
     try {
       payload = payload || {};
       payload._subject = payload._subject || 'PAIEMENT EN LIGNE CONFIRME — ADTL';
-      fetch('https://formsubmit.co/ajax/adtranslogistics@hotmail.com', {
+      fetch('/api/demande', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)

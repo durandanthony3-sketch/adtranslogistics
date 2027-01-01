@@ -308,8 +308,8 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;}
         <h3 class="form-title" id="form-title">Votre demande</h3>
         <p id="vehicle-prefill-status" role="status" aria-live="polite" aria-atomic="true" hidden style="margin:0 0 20px;padding:12px 14px;border-radius:10px;background:var(--gray50);color:var(--gray600);font-size:14px;line-height:1.5;"></p>
         <p id="youxinpai-request-status" role="status" aria-live="polite" aria-atomic="true" hidden style="margin:0 0 20px;padding:12px 14px;border-radius:10px;background:var(--gray50);color:var(--gray600);font-size:14px;line-height:1.5;"></p>
-        <form id="demande-form" action="https://formsubmit.co/adtranslogistics@hotmail.com" method="POST">
-            <!-- FormSubmit config -->
+        <form id="demande-form" action="/api/demande" method="POST">
+            <!-- Réglages de la demande (voir /api/demande) -->
             <input type="hidden" name="_subject" id="email-subject" value="Nouvelle demande - AD TRANS LOGISTICS"/>
             <input type="hidden" name="_replyto" id="email-replyto"/>
             <input type="hidden" name="_captcha" value="false"/>
@@ -747,7 +747,7 @@ if (params.get('sent') === '1') {
 <script src="/assets/lang-suggest.js?v=6" defer></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/assets/envoi-demande.js?v=20261223"></script>
+<script defer src="/assets/envoi-demande.js?v=20270101"></script>
 <script defer src="/assets/goods-request.js?v=20260923-container1"></script>
 <script defer src="/assets/youxinpai-request-20260924.js?v=galeries18"></script></body>
 </html>

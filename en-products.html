@@ -182,7 +182,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="/assets/adtl-pay.js?v=4"></script>
+  <script src="/assets/adtl-pay.js?v=5"></script>
   <script>
   var PRODUCTS = {
     enguide: { price: 10000, name: 'Benin Car Import Duty Guide 2026 (EN)',
@@ -233,7 +233,7 @@
   }
   function notifyFree() {
     try {
-      fetch('https://formsubmit.co/ajax/adtranslogistics@hotmail.com', {
+      fetch('/api/demande', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ _subject: 'EN LEAD — free checklist downloaded', Page: 'en-products' })
       }).catch(function () {});

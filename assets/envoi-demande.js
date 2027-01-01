@@ -1,11 +1,11 @@
 /* Envoi des demandes sans quitter la page.
- * Le service d'acheminement peut mettre plus d'une minute à répondre : le client voit l'envoi en cours,
- * ne peut pas l'envoyer deux fois, et garde WhatsApp à portée de main. Sans JavaScript, le formulaire part comme avant. */
+ * La demande passe par /api/demande (e-mail à AD TRANS LOGISTICS). Le client voit l'envoi en cours et ne peut pas
+ * l'envoyer deux fois. Si l'e-mail est indisponible, WhatsApp s'ouvre avec le message déjà rédigé. */
 (function () {
   'use strict';
   const WHATSAPP = 'https://wa.me/2290197500555?text=';
-  const DELAI = 150000;
-  const forms = document.querySelectorAll('form[action^="https://formsubmit.co/"]');
+  const DELAI = 30000;
+  const forms = document.querySelectorAll('form[action="/api/demande"]');
   if (!forms.length || !window.fetch || !window.FormData) return;
 
   const style = document.createElement('style');
@@ -29,7 +29,7 @@
     suivi.className = 'envoi-suivi'; suivi.hidden = true;
     suivi.setAttribute('role', 'status'); suivi.setAttribute('aria-live', 'polite');
     form.insertAdjacentElement('afterend', suivi);
-    let enCours = false, natif = false;
+    let enCours = false;
 
     function afficher(titre, texte, options) {
       suivi.replaceChildren();
@@ -44,7 +44,7 @@
         actions.append(b);
       }
       if (options.whatsapp) {
-        const a = document.createElement('a'); a.href = options.lien; a.target = '_blank'; a.rel = 'noopener'; a.textContent = options.whatsapp;
+        const a = document.createElement('a'); a.href = options.lien; a.target = '_blank'; a.rel = 'noopener'; a.textContent = options.whatsapp; if (options.principal) a.className = 'envoi-principal';
         actions.append(a);
       }
       if (actions.children.length) suivi.append(actions);
@@ -54,33 +54,27 @@
 
     form.addEventListener('submit', async function (event) {
       if (event.defaultPrevented) return;
-      if (natif) return;
       event.preventDefault();
       if (enCours) return;
       enCours = true;
       const lien = resume(form);
       const donnees = {};
       new FormData(form).forEach(function (valeur, nom) { if (typeof valeur === 'string' && nom !== '_next') donnees[nom] = valeur; });
-      if (donnees._replyto === '' || donnees._replyto === undefined) { const mail = donnees.Email || donnees.email; if (mail) donnees._replyto = mail; else delete donnees._replyto; }
-      donnees._captcha = 'false';
-      donnees._template = 'table';
       if (bouton) { bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; }
-      afficher('Votre demande est en cours d’envoi', 'Cela peut prendre jusqu’à deux minutes. Gardez cette page ouverte, un seul envoi suffit.', { attente: true, whatsapp: 'Pressé ? Envoyer sur WhatsApp', lien: lien });
+      afficher('Votre demande est en cours d’envoi', 'Quelques secondes suffisent. Gardez cette page ouverte.', { attente: true, whatsapp: 'Pressé ? Envoyer sur WhatsApp', lien: lien });
       suivi.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       window.addEventListener('beforeunload', retenir);
       const controle = new AbortController();
       const minuterie = setTimeout(function () { controle.abort(); }, DELAI);
-      let envoye = false;
+      let envoye = false, sansEmail = false;
       try {
-        const reponse = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        const reponse = await fetch('/api/demande', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(donnees), signal: controle.signal
         });
-        natif = !reponse.ok;
         const retour = await reponse.json();
-        envoye = reponse.ok && String(retour.success) === 'true';
-        // Refus explicite : le bouton Réessayer utilise alors l'envoi classique du formulaire.
-        natif = !envoye;
+        envoye = reponse.ok && retour.success === true;
+        sansEmail = retour.code === 'email_unavailable';
       } catch (_) { envoye = false; }
       clearTimeout(minuterie);
       window.removeEventListener('beforeunload', retenir);
@@ -90,6 +84,9 @@
         form.hidden = true; form.style.display = 'none';
         afficher('Demande envoyée', 'Nous vous répondons sous 24 h ouvrées, par téléphone, WhatsApp ou e-mail.', { whatsapp: 'Nous écrire sur WhatsApp', lien: WHATSAPP + encodeURIComponent('Bonjour AD TRANS LOGISTICS, je viens d’envoyer une demande sur votre site.') });
         form.dispatchEvent(new CustomEvent('adtl:demande-envoyee', { bubbles: true }));
+        suivi.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (sansEmail) {
+        afficher('Dernière étape : envoyez votre demande sur WhatsApp', 'Votre message est déjà rédigé avec vos informations. Touchez le bouton, puis envoyez-le.', { whatsapp: 'Envoyer sur WhatsApp', principal: true, lien: lien });
         suivi.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
         afficher('L’envoi n’a pas pu être confirmé', 'Vos informations restent dans le formulaire. Le plus sûr : envoyez-les sur WhatsApp, le message est déjà rédigé. Vous pouvez aussi réessayer.', { reessayer: true, whatsapp: 'Envoyer sur WhatsApp', lien: lien });
